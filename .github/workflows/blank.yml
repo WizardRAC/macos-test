@@ -1,0 +1,24 @@
+name: macOS Command Test
+
+on:
+  push:
+
+jobs:
+  test:
+    runs-on: macos-latest
+
+    steps:
+      - name: Show macOS info
+        run: |
+          sw_vers
+          uname -a
+
+      - name: Check Python
+        run: |
+          which python3 || true
+          python3 --version || true
+
+      - name: Check Homebrew
+        run: |
+          which brew || true
+          brew --version || true
